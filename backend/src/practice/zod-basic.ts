@@ -9,7 +9,7 @@ const userSchema = z.object({
 
 const user = {
   fullName: "Tekileyesus",
-  email: "tekileyesus@example.com",
+  email: "wrong-email",
   age: 20,
   isActive: true,
 };
