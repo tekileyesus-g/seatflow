@@ -1,5 +1,5 @@
 import { env } from "./config/env.js";
-import { pool } from "./database/client.js";
+import { pool } from "./database/index.js";
 import app from "./app.js";
 
 const server = app.listen(env.PORT, () => {

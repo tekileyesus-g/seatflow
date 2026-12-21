@@ -1,4 +1,4 @@
-import { db, pool } from "../database/client.js";
+import { db, pool } from "../database/index.js";
 import { users } from "../database/schema/users.js";
 import { businesses } from "../database/schema/businesses.js";
 import { resources } from "../database/schema/resources.js";
@@ -7,13 +7,9 @@ async function inspectDatabase() {
   try {
     const allUsers = await db.select().from(users);
 
-    const allBusinesses = await db
-      .select()
-      .from(businesses);
+    const allBusinesses = await db.select().from(businesses);
 
-    const allResources = await db
-      .select()
-      .from(resources);
+    const allResources = await db.select().from(resources);
 
     console.log("Users:", allUsers);
     console.log("Businesses:", allBusinesses);

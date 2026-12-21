@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 
-import { db } from "../../database/client.js";
+import { db } from "../../database/index.js";
 import { businesses } from "../../database/schema/businesses.js";
 
 export async function findBusinessById(id: string) {

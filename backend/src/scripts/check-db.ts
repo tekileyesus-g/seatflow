@@ -1,11 +1,9 @@
 import { sql } from "drizzle-orm";
-import { db, pool } from "../database/client.js";
+import { db, pool } from "../database/index.js";
 
 async function checkDatabase() {
   try {
-    const result = await db.execute(
-      sql`SELECT NOW() AS current_time`
-    );
+    const result = await db.execute(sql`SELECT NOW() AS current_time`);
 
     console.log("Database connected successfully!");
     console.log(result.rows[0]);

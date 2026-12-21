@@ -1,4 +1,4 @@
-import { db, pool } from "../database/client.js";
+import { db, pool } from "../database/index.js";
 import { businesses } from "../database/schema/businesses.js";
 import { memberships } from "../database/schema/memberships.js";
 
@@ -44,4 +44,3 @@ async function createBusinessWithOwner() {
 }
 
 createBusinessWithOwner();
-
