@@ -1,4 +1,3 @@
-
 import { describe, expect, it } from "vitest";
 
 import {
@@ -8,21 +7,21 @@ import {
 
 describe("Password Validation", () => {
   it("should accept a valid password", () => {
-    const result = passwordSchema.safeParse(
-      "MyVeryStrongUniquePassword123!",
-    );
+    const result = passwordSchema.safeParse("MyVeryStrongUniquePassword123!");
 
     expect(result.success).toBe(true);
   });
 
-  it("should reject passwords shorter than 15 characters", () => {
-    const result = passwordSchema.safeParse("Short123!");
+  it("should reject password shorter than 15", () => {
+    const result = passwordSchema.safeParse("MyVeryStrong12");
 
     expect(result.success).toBe(false);
   });
 
-  it("should reject passwords longer than 128 characters", () => {
-    const result = passwordSchema.safeParse("a".repeat(129));
+  it("should reject password greater than 128", () => {
+    const result = passwordSchema.safeParse(
+      "qwertyuiopasdfghjkl;zxcvbnm,asdfghjklwwertyuioasdfghjklzxcvbnmasdfghjkwertyuio`1234567890qwertyuiopasdfghjklzxcvbnmasdfghjklqwertyuio12345678900987654321123456789009876543211234567890987654322112345678909876543234567890987654323456789098765432",
+    );
 
     expect(result.success).toBe(false);
   });
