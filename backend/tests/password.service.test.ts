@@ -25,7 +25,7 @@ describe("Password Service", () => {
   it("should verify the correct password", async () => {
     const hash = await hashPassword(password);
 
-    const result = await verifyPassword(hash, password);
+    const result = await verifyPassword(password, hash);
 
     expect(result).toBe(true);
   });
