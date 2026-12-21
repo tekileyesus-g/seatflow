@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+export const passwordSchema = z.string().min(15, "Password must contain at least 15 characters").max(128, "Password must not exceed 128 characters");
+
 export const registerSchema = z.object({
   fullName: z
     .string()
@@ -12,10 +14,7 @@ export const registerSchema = z.object({
     .email("Invalid email address")
     .max(255)
     .transform((email) => email.toLowerCase()),
-  password: z
-    .string()
-    .min(15, "Password must contain at least 15 characters")
-    .max(128, "Password must not exceed 128 characters"),
+  password: passwordSchema,
 });
 
 export type RegisterInput = z.infer<typeof registerSchema>;
