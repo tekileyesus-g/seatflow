@@ -1,12 +1,13 @@
 import { eq } from "drizzle-orm";
 import { db } from "../../database/index.js";
 import { users } from "../../database/schema/users.js";
+import { sql } from "drizzle-orm";
 
 export async function findUserByEmail(email: string) {
   const [user] = await db
     .select()
     .from(users)
-    .where(eq(users.email, email))
+    .where(sql`lower(${users.email}) = ${email}`)
     .limit(1);
 
   return user ?? null;
