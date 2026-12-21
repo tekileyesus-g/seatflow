@@ -41,7 +41,7 @@ describe("Password Validation", () => {
 
 describe("Registration Validation", () => {
   const validInput = {
-    fullName: "Teki Getachew",
+    fullName: "    Teki Getachew",
     email: "TEKI@EXAMPLE.COM",
     password: "MyVeryStrongUniquePassword123!",
   };
@@ -56,37 +56,35 @@ describe("Registration Validation", () => {
     const result = registerSchema.safeParse(validInput);
 
     expect(result.success).toBe(true);
-
     if (result.success) {
       expect(result.data.email).toBe("teki@example.com");
     }
   });
 
   it("should reject invalid email addresses", () => {
-    const result = registerSchema.safeParse({
-      ...validInput,
-      email: "invalid-email",
-    });
+    const invalidEmail = {
+      fullName: "Mihiretu Getachew",
+      email: "mire",
+      password: "MyVeryStrongUniquePassword123!",
+    };
 
+    const result = registerSchema.safeParse(invalidEmail);
     expect(result.success).toBe(false);
   });
 
   it("should reject missing required fields", () => {
-    const result = registerSchema.safeParse({
-      email: validInput.email,
-    });
+    const missingField = {
+      email: "teki0970@gmail.com",
+    };
 
+    const result = registerSchema.safeParse(missingField);
     expect(result.success).toBe(false);
   });
 
   it("should trim full names", () => {
-    const result = registerSchema.safeParse({
-      ...validInput,
-      fullName: "  Teki Getachew  ",
-    });
+    const result = registerSchema.safeParse(validInput);
 
     expect(result.success).toBe(true);
-
     if (result.success) {
       expect(result.data.fullName).toBe("Teki Getachew");
     }
