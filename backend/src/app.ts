@@ -1,31 +1,15 @@
 import express from "express";
-import { registerSchema } from "./modules/auth/auth.schema.js";
-import { validateBody } from "./middleware/validate.js";
+
+import authRouter from "./modules/auth/auth.routes.js";
+import { errorHandler } from "./middleware/error-handler.js";
 
 const app = express();
 
-// Parse incoming JSON request bodies.
-app.use(express.json());
+app.use(express.json({ limit: "16kb" }));
 
-// Health-check endpoint.
-app.get("/api/v1/health", (_req, res) => {
-  res.status(200).json({
-    status: "ok",
-    service: "seatflow-api",
-    timestamp: new Date().toISOString(),
-  });
-});
+app.use("/api/v1/auth", authRouter);
 
-app.post(
-  "/api/v1/practice/register",
-  validateBody(registerSchema),
-  (req, res) => {
-    res.status(201).json({
-      success: true,
-      message: "Registration data validated",
-      data: req.body,
-    });
-  },
-);
+// Error handler must come after routes.
+app.use(errorHandler);
 
 export default app;
