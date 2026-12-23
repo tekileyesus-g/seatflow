@@ -15,6 +15,13 @@
       "when": 1797661301001,
       "tag": "0001_lovely_whirlwind",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798067796368,
+      "tag": "0002_silky_odin",
+      "breakpoints": true
     }
   ]
 }
