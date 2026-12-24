@@ -11,7 +11,7 @@ export async function authenticate(
 
     if (!authorization || !authorization.startsWith("Bearer ")) {
       res.status(401).json({
-        message: "Authentication required",
+        message: "Missing or invalid Authorization header",
       });
       return;
     }
@@ -20,7 +20,7 @@ export async function authenticate(
 
     if (!token) {
       res.status(401).json({
-        message: "Authentication required",
+        message: "Authenticatioin required",
       });
       return;
     }
@@ -30,7 +30,6 @@ export async function authenticate(
     req.user = {
       userId: payload.userId,
     };
-
     next();
   } catch {
     res.status(401).json({
