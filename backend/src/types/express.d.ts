@@ -1,5 +1,6 @@
+
 import type {
-  MembershipContext,
+  AuthenticatedMembership,
 } from "../modules/memberships/membership.types.js";
 
 declare global {
@@ -9,7 +10,7 @@ declare global {
         userId: string;
       };
 
-      membership?: MembershipContext;
+      membership?: AuthenticatedMembership;
     }
   }
 }

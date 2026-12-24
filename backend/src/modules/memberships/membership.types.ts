@@ -9,7 +9,7 @@ export const BUSINESS_ROLES = [
 export type BusinessRole =
   (typeof BUSINESS_ROLES)[number];
 
-export interface MembershipContext {
+export interface AuthenticatedMembership {
   membershipId: string;
   userId: string;
   businessId: string;
